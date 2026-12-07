@@ -59,7 +59,7 @@ const i18n = {
 /* =========================================================
    CONTENT MANAGER
    Здесь редактируются все работы в Interests и статьи Notices.
-   Пути к файлам указывай относительно index.html.
+   Пути к файлам указывай относительно index.html (например, 'assets/ui1.jpg'). В image_jpg и video_mp4 можно передать как один путь, так и массив путей.
    ========================================================= */
 
 const skillData = {
@@ -74,14 +74,14 @@ const skillData = {
       {
         title: { ru: 'Прототипы интерфейсов в Figma', en: 'UI prototypes in Figma', cn: 'Figma 界面原型' },
         description: { ru: 'Примеры прототипов и пользовательских интерфейсов.', en: 'Examples of prototypes and user interfaces.', cn: '原型和用户界面示例。' },
-        video_mp4: 'glock.mp4', // Например: 'media/figma-demo.mp4'
-        image_jpg: '', // Например: 'images/figma-prototype.jpg'
-        link_da: ''   // Например: 'https://drive.google.com/file/d/ВАШ_ID/view'
+        video_mp4: '',
+        image_jpg: ['assets/ui1.jpg', 'assets/ui2.jpg'],
+        link_da: ''
       },
       {
         title: { ru: 'Дизайн-системы и макеты', en: 'Design systems and layouts', cn: '设计系统与布局' },
         description: { ru: 'Примеры макетов и компонентов.', en: 'Examples of layouts and components.', cn: '布局和组件示例。' },
-        video_mp4: '', image_jpg: '', link_da: ''
+        video_mp4: '', image_jpg: ['assets/ma1.jpg', 'assets/ma2.jpg'], link_da: ''
       },
       {
         title: { ru: 'Визуальная оптимизация проектов', en: 'Visual project optimization', cn: '项目视觉优化' },
@@ -101,17 +101,17 @@ const skillData = {
       {
         title: { ru: 'Архитектура БД в SQL Power Architect', en: 'Database architecture in SQL Power Architect', cn: 'SQL Power Architect 数据库架构' },
         description: { ru: 'Схемы и модели баз данных.', en: 'Database schemas and models.', cn: '数据库 схем和模型。' },
-        video_mp4: '', image_jpg: '', link_da: ''
+        video_mp4: '', image_jpg: ['assets/bd1.jpg'], link_da: ''
       },
       {
         title: { ru: 'Графические приложения на C/Vulkan', en: 'Graphics applications in C/Vulkan', cn: 'C/Vulkan 图形应用' },
         description: { ru: 'Демонстрации графических приложений.', en: 'Graphics application demonstrations.', cn: '图形应用演示。' },
-        video_mp4: '', image_jpg: '', link_da: ''
+        video_mp4: '', image_jpg: ['assets/vu1.jpg', 'assets/vu2.jpg'], link_da: ''
       },
       {
         title: { ru: 'Серверная логика на Python/Java', en: 'Backend logic in Python/Java', cn: 'Python/Java 服务端逻辑' },
-        description: { ru: 'Примеры серверной логики и кода.', en: 'Examples of backend logic and code.', cn: '服务端逻辑和代码示例。' },
-        video_mp4: '', image_jpg: '', link_da: ''
+        description: { ru: 'Иллюстрация серверной части. Примеры серверной логики пока не добавлены.', en: 'Server-side illustration. Backend logic examples are not available yet.', cn: '服务端示意图。暂时没有服务端逻辑示例。' },
+        video_mp4: '', image_jpg: ['assets/net.jpg'], link_da: ''
       }
     ]
   },
@@ -126,7 +126,7 @@ const skillData = {
       {
         title: { ru: 'Концепт-арт и иллюстрации', en: 'Concept art and illustrations', cn: '概念艺术与插画' },
         description: { ru: 'Подборка концептов и иллюстраций.', en: 'A collection of concepts and illustrations.', cn: '概念和插画合集。' },
-        video_mp4: '', image_jpg: '', link_da: ''
+        video_mp4: '', image_jpg: ['assets/pr1.png', 'assets/pr2.png', 'assets/pr3.png'], link_da: ''
       },
       {
         title: { ru: 'Обработка и ретушь в Photoshop', en: 'Photoshop editing and retouching', cn: 'Photoshop 编辑与修饰' },
@@ -151,17 +151,17 @@ const skillData = {
       {
         title: { ru: 'Монтаж и цветокоррекция в DaVinci', en: 'Editing and color grading in DaVinci', cn: 'DaVinci 剪辑与调色' },
         description: { ru: 'Примеры видеомонтажа и цветокоррекции.', en: 'Video editing and color grading examples.', cn: '视频剪辑和调色示例。' },
-        video_mp4: '', image_jpg: '', link_da: ''
+        video_mp4: ['assets/glock.mp4', 'assets/plast.mp4'], image_jpg: '', link_da: ''
       },
       {
         title: { ru: '3D-моделирование и рендер в Blender', en: '3D modeling and rendering in Blender', cn: 'Blender 3D 建模与渲染' },
         description: { ru: 'Примеры 3D-моделей и рендеров.', en: '3D model and render examples.', cn: '3D 模型和渲染示例。' },
-        video_mp4: '', image_jpg: '', link_da: ''
+        video_mp4: '', image_jpg: ['assets/mo1.jpg', 'assets/mo2.jpg', 'assets/mo3.jpg', 'assets/rn1.png'], link_da: ''
       },
       {
         title: { ru: 'Motion-дизайн в After Effects', en: 'Motion design in After Effects', cn: 'After Effects 动态设计' },
         description: { ru: 'Примеры анимации и motion-графики.', en: 'Animation and motion graphics examples.', cn: '动画和动态图形示例。' },
-        video_mp4: '', image_jpg: '', link_da: ''
+        video_mp4: ['assets/kwork1.mp4'], image_jpg: '', link_da: ''
       }
     ]
   }
@@ -303,25 +303,28 @@ function openWork(categoryKey, workIndex) {
   modalMedia.appendChild(back);
 
   let hasMedia = false;
-  if ((work.image_jpg || '').trim()) {
+  const imagePaths = Array.isArray(work.image_jpg) ? work.image_jpg : [work.image_jpg];
+  imagePaths.filter(path => typeof path === 'string' && path.trim()).forEach(path => {
     const image = document.createElement('img');
     image.className = 'work-image';
-    image.src = work.image_jpg;
+    image.src = path;
     image.alt = localized(work.title);
     image.loading = 'lazy';
-    image.addEventListener('error', () => image.replaceWith(makeMediaNotice('Не удалось загрузить изображение: ' + work.image_jpg)));
+    image.addEventListener('error', () => image.replaceWith(makeMediaNotice('Не удалось загрузить изображение: ' + path)));
     modalMedia.appendChild(image);
     hasMedia = true;
-  }
-  if ((work.video_mp4 || '').trim()) {
+  });
+
+  const videoPaths = Array.isArray(work.video_mp4) ? work.video_mp4 : [work.video_mp4];
+  videoPaths.filter(path => typeof path === 'string' && path.trim()).forEach(path => {
     const video = document.createElement('video');
     video.className = 'work-video';
-    video.src = work.video_mp4;
+    video.src = path;
     video.controls = true;
     video.preload = 'metadata';
     modalMedia.appendChild(video);
     hasMedia = true;
-  }
+  });
   if ((work.link_da || '').trim()) {
     const link = document.createElement('a');
     link.className = 'drive-link';
