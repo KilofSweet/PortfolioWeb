@@ -74,7 +74,7 @@ const skillData = {
       {
         title: { ru: 'Прототипы интерфейсов в Figma', en: 'UI prototypes in Figma', cn: 'Figma 界面原型' },
         description: { ru: 'Примеры прототипов и пользовательских интерфейсов.', en: 'Examples of prototypes and user interfaces.', cn: '原型和用户界面示例。' },
-        video_mp4: '', // Например: 'media/figma-demo.mp4'
+        video_mp4: 'glock.mp4', // Например: 'media/figma-demo.mp4'
         image_jpg: '', // Например: 'images/figma-prototype.jpg'
         link_da: ''   // Например: 'https://drive.google.com/file/d/ВАШ_ID/view'
       },
